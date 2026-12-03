@@ -588,8 +588,8 @@ export function pathOf(execution) {
 const collapse = (value) => String(value).toLowerCase().replace(/[_-]/g, '')
 
 /**
- * The name a proxied MCP call actually targets: DSH routes every magpie tool through
- * `mcp__magpie__call_tool` with `{ name: "server__tool" }`, while rule scopes name the
+ * The name a proxied MCP call actually targets: DSH routes bridge tools through
+ * `mcp__<server>__call_tool` with `{ name: "server__tool" }`, while rule scopes name the
  * flat tool. Returns '' when the call is not a proxy call.
  */
 function proxiedName(execution) {

@@ -29,7 +29,7 @@ repeatMode: after-gap # always = every hit; after-gap = once until a non-matchin
 2. **interruptMode: always** → the call is **denied**; the rule body is returned to the model as the deny reason.
 3. **interruptMode: never** → the call runs; the rule body is injected as an **advisory user message** (`tools/post-execute` → `additionalContexts`), so the model sees it on its next step.
 4. `repeatMode: after-gap` rules fire once per agent session and stay quiet until a call that does *not* match them resets the suppression.
-5. The effective rule library (bundled `rules/` + user overrides) is **reloaded before every tool call** by a stat-only signature check, so a settings-page edit or an edited rule file takes effect on the next call in every running session. `config` itself is read once at startup, so `cordis.patch.yml` changes still need a Host restart.
+5. The effective rule library (bundled `rules/` + user overrides) is **reloaded before every tool call** by a stat-only signature check, so a settings-page edit or an edited rule file takes effect on the next call in every running session. `config` itself is read once at startup, so `cordis.patch.yml` changes still need a Host restart, and so does **installing or upgrading this plugin's own code** — the reload applies to rule data, not to a newly shipped `index.js`.
 
 ## Settings page
 
@@ -37,6 +37,7 @@ The plugin registers **设置 → TTSR 规则** (`settings.section`, order 61) w
 
 - list all effective rules with counts (total / enabled / blocking / custom), a source badge (内置、内置已覆盖、自定义), and a blocking/advisory badge;
 - toggle any rule, edit every rule field, add a custom rule, or delete one — no Host restart, the next tool call sees the change;
+- deleting a bundled rule **disables** it (it stays listed, marked 内置已覆盖) instead of hiding it, so it can always be restored; deleting a custom rule removes it entirely;
 - **恢复默认** drops an override or removes a custom rule, returning to the bundled copy.
 
 `client.js` serves the page; the data contract is `GET/POST /api/ttsr/rules` (`op: upsert | remove | reset`). Bundled Markdown files are never rewritten: user changes are stored as overrides in `~/.dsh/ttsr/rules.json`, with an entry keyed by rule id overriding fields of the same-id bundled rule. `remove` on a bundled rule writes `enabled: false` (the rule remains visible and restorable), while `remove` on a custom rule deletes it.
@@ -55,10 +56,8 @@ The plugin registers **设置 → TTSR 规则** (`settings.section`, order 61) w
 
 ## Tool-name mapping
 
-These rule scopes use the names shown in DSH sessions. Tool aliases are configurable through `toolAliases`.
+Rule scopes use the tool names displayed in the session. `tool:bash` also matches `pwsh` and `win_bash` through the built-in aliases. MCP calls match the proxied server/tool name after its inner arguments are unwrapped.
 
-| rule scope | DSH tool |
-`tool:edit`, `tool:write`, `tool:bash` and MCP names are matched according to the session tool name.
 
 Extra mappings: add `toolAliases` in the patch config.
 
