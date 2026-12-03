@@ -25,7 +25,7 @@
   },
   "keywords": [
     "dsh",
-    "plugin",
+    "dsh-plugin",
     "ttsr",
     "safety",
     "rules",
@@ -45,5 +45,9 @@
     "type": "git",
     "url": "https://github.com/mjc69213/dsh-ttsr.git"
   },
-  "homepage": "https://github.com/mjc69213/dsh-ttsr#readme"
+  "homepage": "https://github.com/mjc69213/dsh-ttsr#readme",
+  "author": "mjc69213",
+  "bugs": {
+    "url": "https://github.com/mjc69213/dsh-ttsr/issues"
+  }
 }

@@ -8,8 +8,6 @@
 dsh plugin --profile <profile> add github:mjc69213/dsh-ttsr
 ```
 
-Point `rulesDir` / `rulesDirs` at your own directory to override or extend the bundled set (see [Configuration](#configuration)); a configured rule file with the same name shadows the bundled one. For per-rule changes without touching files, use the **settings page** described below.
-
 Each rule file is YAML front-matter plus a markdown body:
 
 ```yaml
@@ -57,15 +55,10 @@ The plugin registers **设置 → TTSR 规则** (`settings.section`, order 61) w
 
 ## Tool-name mapping
 
-omp tool names → DSH tool names:
+These rule scopes use the names shown in DSH sessions. Tool aliases are configurable through `toolAliases`.
 
 | rule scope | DSH tool |
-|---|---|
-| `bash` | `pwsh`, `win_bash`, `terminal`, `shell` |
-| `todo` | `todo_write` (note: `todo_write` takes a full `todos` array, so `no-scope-narrow`'s `"op":"rm"` condition never matches) |
-| `write` / `edit` / `read` | same names |
-| `mcp__magpie_<server>_<tool>` | proxied `mcp__magpie__call_tool` with `{name:"<server>__<tool>"}` — matched automatically, and the proxy's **inner** `arguments` are what the conditions see (same match text omp gets) |
-| `mcp__magpie_web_search_web_fetch` | also matches the native `web_fetch` / `read_page` tools |
+`tool:edit`, `tool:write`, `tool:bash` and MCP names are matched according to the session tool name.
 
 Extra mappings: add `toolAliases` in the patch config.
 
@@ -76,10 +69,8 @@ Extra mappings: add `toolAliases` in the patch config.
     - id: ttsr
       name: 'dsh-ttsr'
       config:
-        rulesDirs:                        # optional; checked BEFORE rules/, first match on an id wins
-          - '~/.omp/agent/rules'          # keep omp's live library authoritative
-          - 'D:/shared/agent-rules'
-        rulesDir: '~/.omp/agent/rules'    # single-directory shorthand for rulesDirs
+        rulesDirs: []                   # optional directories checked before bundled rules
+        rulesDirs: []                   # optional local rule directories
         useBundledRules: false            # ignore the bundled rules/ entirely
         disabledRules: ['dangerous-system-commands', 'ps-inline-ascii']
         userStorePath: '~/.dsh/ttsr/rules.json'   # settings-page overrides (default shown)
@@ -87,13 +78,9 @@ Extra mappings: add `toolAliases` in the patch config.
           bash: ['pwsh', 'win_bash']
 ```
 
-## Known deviations from omp
-
 - **`astCondition` is ignored.** No JS AST matcher ships with DSH; rules that declare one still run on their `condition` regex (the file's own fallback) and warn once at startup. `java-no-annotation-sql` therefore can fire on annotation SQL inside comments/strings.
 - **`scope: text` / `thinking` is inert** — DSH has no pre-turn text gate. Rules relying only on them warn at startup; both shipped text-scope rules (`no-secret-literal`, `stop-patching-structural-failure`) also declare tool scopes and remain enforced there.
-- **`interruptMode: always` denies the single call and the turn continues** (omp aborts and discards the whole turn). Deny reasons carry the same body, so the model steers the same way.
 - **`scope: text` matches cost no extra turn here** — advisory notices ride the tool result as `additionalContexts`, not a follow-up turn.
-- Argument-key drift: rules whose conditions anchor on an omp-only argument field (e.g. todo `"op"`) never fire under DSH's schema — that fails open silently, so audit such rules when a tool's schema differs.
 
 ## Testing
 

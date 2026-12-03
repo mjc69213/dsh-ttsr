@@ -2,14 +2,11 @@
 # dsh-ttsr bundle patch: inserts the TTSR rule-engine plugin row.
 # Config keys (defaults in index.js, all optional):
 #   rulesDirs         - extra directories of *.md rule files, checked BEFORE the bundled ones
-#   rulesDir          - single-directory shorthand for rulesDirs
 #   useBundledRules   - false to ignore the rules/ directory shipped inside this package
 #   disabledRules     - rule file names (without .md) to skip
 #   userStorePath     - override store JSON (default ~/.dsh/ttsr/rules.json)
 #   toolAliases       - map from a rule tool name to the DSH tool names it should match
-# Example: keep omp's live library authoritative instead of the bundled copy
 #   config:
-#     rulesDirs: ['~/.omp/agent/rules']
 - insert:
     - id: ttsr
       name: 'dsh-ttsr'

@@ -1,3 +1,3 @@
 {
-  "description": "Tool-call-Time Safety Rules with a bundled library of 35 omp ttsr rules: matches rule files (*.md with YAML front-matter) against every tool call, blocking matching calls (interruptMode: always) or injecting the rule body as an advisory notice (interruptMode: never). Configure rulesDirs to override or extend the bundled set."
+  "description": "TTSR tool-call safety rules for DSH: match Markdown rules before each tool call, block or add advice, and manage overrides from Settings."
 }
