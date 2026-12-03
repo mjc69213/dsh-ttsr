@@ -1,0 +1,49 @@
+{
+  "name": "dsh-ttsr",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "TTSR tool-call safety rules for DeepSeek Harness, configurable in Settings",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "rules",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale",
+    "README.md",
+    "verify.mjs",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --check index.js && node --check client.js && node verify.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "plugin",
+    "ttsr",
+    "safety",
+    "rules",
+    "tool-guard"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mjc69213/dsh-ttsr.git"
+  },
+  "homepage": "https://github.com/mjc69213/dsh-ttsr#readme"
+}

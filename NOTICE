@@ -1,0 +1,5 @@
+# NOTICE
+
+dsh-ttsr ports the TTSR rule engine and rule format of [oh-my-pi](https://github.com/can1357/oh-my-pi), derived from [pi-mono](https://github.com/badlogic/pi-mono). Their MIT copyright notices are included in LICENSE.
+
+The bundled rules originate in the author's local rule library and have been adapted for this distribution.
